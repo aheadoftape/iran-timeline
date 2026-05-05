@@ -1,0 +1,250 @@
+
+<style>
+  :root {
+  --color-border-tertiary: #e0ddd6;
+  --color-border-secondary: #c8c5bc;
+  --color-border-primary: #a8a49a;
+  --color-border-info: #85b7eb;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f5f3ee;
+  --color-background-info: #e6f1fb;
+  --color-background-success: #eaf3de;
+  --color-background-warning: #faeeda;
+  --color-background-danger: #fcebeb;
+  --color-text-primary: #2c2c2a;
+  --color-text-secondary: #5f5e5a;
+  --color-text-tertiary: #888780;
+  --color-text-info: #185fa5;
+  --color-text-success: #3b6d11;
+  --color-text-warning: #854f0b;
+  --color-text-danger: #a32d2d;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --font-sans: system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+.tabs{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab{padding:6px 14px;border:0.5px solid var(--color-border-secondary);border-radius:20px;font-size:13px;cursor:pointer;color:var(--color-text-secondary);background:transparent;transition:all .15s}
+.tab.active{background:#b6925c93;color:#ffffff;border-color:#b6925c93;border-width:1.5px;font-weight:500}
+.panel{display:none}.panel.active{display:block}
+.event{display:grid;grid-template-columns:90px 1fr;position:relative}
+.date{font-size:11px;color:var(--color-text-tertiary);text-align:right;padding-right:12px;padding-top:4px;line-height:1.4}
+.right{padding:4px 0 26px 12px;border-left:1.5px solid var(--color-border-tertiary)}
+.event:last-child .right{border-left:1.5px solid transparent}
+.dot{width:10px;height:10px;border-radius:50%;position:absolute;left:90px;top:6px;transform:translateX(-50%)}
+.dot.upgrade{background:#BA7517}
+.dot.stable{background:#639922}
+.dot.new{background:#185FA5}
+.dot.pivot{background:#993556}
+.title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.body{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;margin-right:4px;margin-bottom:5px}
+.tag.up{background:var(--color-background-warning);color:var(--color-text-warning)}
+.tag.blue{background:var(--color-background-info);color:var(--color-text-info)}
+.tag.ok{background:var(--color-background-success);color:var(--color-text-success)}
+.tag.neu{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.tag.pivot{background:var(--color-background-danger);color:var(--color-text-danger)}
+.tag.lt{background:var(--color-background-warning);color:var(--color-text-warning)}
+.new-entry{border:1.5px solid var(--color-border-info);border-radius:var(--border-radius-md);padding:12px;margin-bottom:4px;background:var(--color-background-info)}
+.new-entry .title{color:var(--color-text-info)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--color-text-secondary);margin-bottom:16px;align-items:center}
+.leg-item{display:flex;align-items:center;gap:5px}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.aside{font-size:11px;color:var(--color-text-tertiary);margin-top:5px;padding-top:5px;border-top:0.5px solid var(--color-border-tertiary);line-height:1.5}
+</style>
+
+<div style="padding:1rem 0">
+<div class="tabs">
+  <button class="tab active" onclick="show('geo')">Geopolitics</button>
+  <button class="tab" onclick="show('oil')">WTI Crude</button>
+  <button class="tab" onclick="show('stocks')">US Equities</button>
+  <button class="tab" onclick="show('gold')">Gold</button>
+  <button class="tab" onclick="show('framework')">Framework Evolution</button>
+</div>
+<div class="legend" style="padding-left:12px">
+  <span class="leg-item"><span class="leg-dot" style="background:#BA7517"></span>View upgraded / Risk escalated</span>
+  <span class="leg-item"><span class="leg-dot" style="background:#639922"></span>View maintained / Risk resolved</span>
+  <span class="leg-item"><span class="leg-dot" style="background:#185FA5"></span>New dimension added</span>
+  <span class="leg-item"><span class="leg-dot" style="background:#993556"></span>Key turning point</span>
+</div>
+
+<!-- GEO -->
+<div id="geo" class="panel active">
+  <div class="event"><div class="date">2025-06-21</div><div class="right"><div class="dot new"></div>
+    <div class="title">Iran–Israel conflict at a tipping point</div><span class="tag blue">Early warning</span>
+    <div class="body">The risk of Khamenei being assassinated was real and underappreciated. Probability of Hormuz blockade was systematically underpriced by markets. US military intervention assigned 35% probability; regime change 5%.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-03-01</div><div class="right"><div class="dot stable"></div>
+    <div class="title">Decapitation strike succeeds; blockade is a short-term political performance</div><span class="tag ok">Initial call</span>
+    <div class="body">US achieves a decisive strategic victory. Iran is leaderless; no faction has the authority or will to confront the US directly. Blockade expected to be brief, with Iran descending into internal power struggles.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-03-03</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Key revision: the insurance market — not politics — is the real blockade gauge</div><span class="tag up">Major revision</span>
+    <div class="body">Blockade resolution does not depend on political decisions — it depends on the war-risk insurance market completing its own independent reassessment cycle. Political statements ≠ blockade easing. Iran's attack strategy shifts to systematic targeting of energy infrastructure.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-03-07</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Prisoner's dilemma: Israel is the key actor blocking a ceasefire</div><span class="tag up">Framework upgrade</span>
+    <div class="body">A fundamental three-way misalignment of interests. Both the US and Iran have internal incentives to stop fighting, but Israel has deliberately engineered a prisoner's dilemma that keeps both sides locked in place. The IRGC military machine continues running on autopilot despite having no command core. US ammunition depletion is the binding structural constraint.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-03-12</div><div class="right"><div class="dot stable"></div>
+    <div class="title">Three-way structural deadlock; markets pricing the wrong variable</div><span class="tag neu">Maintained</span>
+    <div class="body">Every pullback prices in the expectation that "conflict is about to end" — not the reality that "the blockade is easing." Israel explicitly states it needs "three more weeks" to complete its objectives.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-03-22</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Structural deadlock becomes physical deadlock</div><span class="tag up">Deterioration</span>
+    <div class="body">Larijani — the sole surviving senior official with genuine negotiating credentials — is killed by Israel. Sustained strikes paradoxically bind Iran's otherwise fractured factions together, filling the power vacuum with a monolithic IRGC. First public US–Israel rift emerges (South Pars gas field incident).</div>
+  </div></div>
+  <div class="event"><div class="date">2026-04-04</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Hostage crisis: all three exit paths sealed</div><span class="tag up">Risk escalation</span>
+    <div class="body">F-15 shot down; one crew member missing. Escalation, withdrawal, and negotiation are simultaneously blocked — directly conflicting with the TACO logic. Trump approval at 33%; political buffer is razor-thin. Nuclear deterrence paradox: the decapitation strike is the strongest argument Iran has for accelerating its nuclear program.</div>
+    <div class="aside">→ Update: US special forces successfully rescued the missing pilot from Iranian territory. Hostage crisis resolved; this risk downgraded.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-04-06</div><div class="right"><div class="dot stable"></div>
+    <div class="title">Islamabad framework: base case unchanged; new short-term bullish signal identified</div>
+    <span class="tag neu">Base case maintained</span><span class="tag blue">New: short-term positive</span>
+    <div class="body">Protracted conflict remains the base case; the stalling logic across all three parties holds. <b>New call added</b>: A slim chance of short-term ceasefire exists — "ceasefire news can trigger a short-term relief rally, but it won't hold." Positioning has completed one round of rebalancing; speculative capital is being ground down toward caution. TACO has been called and debunked three-plus times — market immunity is accumulating, laying the groundwork for a later short-term rhythm adjustment.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-04-13</div><div class="right" style="border-left:1.5px solid transparent"><div class="dot pivot"></div>
+    <div class="new-entry">
+      <div class="title">Iran's strategic convergence: controlling Hormuz is now the optimal play</div><span class="tag pivot">Key turning point</span>
+      <div class="body">Islamabad talks collapse after 21 hours; no agreement reached on any of six core issues. <b>Key new call</b>: since April 6, Iran has not initiated strikes on energy or AI infrastructure — restraint is a rational strategic choice. Controlling Hormuz alone is the lowest-cost, highest-return lever available. Ceasefire expires April 22; sporadic strikes will continue. Low Hormuz throughput for several months is the base case. The three-way equilibrium is fragile and can break at any moment.</div>
+    </div>
+  </div></div>
+</div>
+
+<!-- OIL -->
+<div id="oil" class="panel">
+  <div class="event"><div class="date">2026-03-01</div><div class="right"><div class="dot stable"></div>
+    <div class="title">WTI peak $80–85, then retreat</div><span class="tag ok">Initial call (too low)</span>
+    <div class="body">Blockade viewed as a short-term political performance; prices expected to fall quickly back toward pre-war levels.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-03-03</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Peak revised up to ~$90</div><span class="tag up">First upgrade</span>
+    <div class="body">Blockade persistence exceeded expectations. Strait traffic down 85%; Saudi Ras Tanura refinery disrupted; Qatar LNG production halted. Brent seen reaching $100.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-03-07</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Peak revised up to $100–120; medium-term floor shifts higher</div><span class="tag up">Second upgrade</span>
+    <div class="body">Three-way prisoner's dilemma locks the situation in. Medium-term price floor at $80–90. Replacement supply capacity requires 6–12 months to come online. Every headline can produce large intraday swings.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-03-12</div><div class="right"><div class="dot stable"></div>
+    <div class="title">Largest supply shock in history; maintaining $100–120 / $80-90 as peak and medium-term price floor</div><span class="tag neu">Maintained</span>
+    <div class="body">Net export loss of 15.4 million bpd. Blockade is selective — Iranian and Chinese vessels continue to transit. WTI touched $119 before pulling back to $90, consistent with the call.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-03-22</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Odds of a $100–120 sustained range are rising</div><span class="tag up">Floor higher</span>
+    <div class="body">South Pars repair timeline potentially up to five years — systematically extends the supply recovery horizon. If Trump restricts US crude exports, the WTI–Brent spread will widen structurally.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-04-04</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Red Sea blockade risk: additional +20% upside</div><span class="tag up">Tail risk</span>
+    <div class="body">Simultaneous closure of Hormuz and Bab-el-Mandeb would sever both major energy shipping arteries. Ghalibaf has publicly named this possibility; Houthis already have demonstrated attack capability in the waterway.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-04-13</div><div class="right" style="border-left:1.5px solid transparent"><div class="dot stable"></div>
+    <div class="new-entry">
+      <div class="title">Physical market more honest than futures; maintaining $100–120</div><span class="tag neu">Maintained</span>
+      <div class="body">The April 7 ceasefire announcement caused WTI to crash 16.4% to $94.41 — pricing in "conflict is ending," not reality. After talks collapsed, WTI rebounded above $105. <b>Key new data</b>: Dated Brent reached $131.97 while futures traded near $95 — an unprecedented super-backwardation structure reflecting extreme scarcity in physical spot supply. A full-year average of $100/bbl would reduce global GDP growth from 2.5% to 1.7%.</div>
+    </div>
+  </div></div>
+</div>
+
+<!-- STOCKS -->
+<div id="stocks" class="panel">
+  <div class="event"><div class="date">2026-03-01</div><div class="right"><div class="dot stable"></div>
+    <div class="title">AI narrative dominates; positioning unfavorable for new highs</div><span class="tag ok">Initial call</span>
+    <div class="body">Geopolitical risk partially resolved; safe-haven flows rotating back into risk assets. If narrative shifts to "AI validated in combat," short-term upward momentum could form.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-03-03</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">New supply-side tail risk: semiconductor–energy chain</div><span class="tag up">New risk</span>
+    <div class="body">Transmission chain: Hormuz closure → LNG disruption → Taiwan's 12-day inventory buffer exhausted → TSMC power supply at risk → AI capex narrative damaged. If blockade exceeds two weeks, semiconductor supply chain energy vulnerability begins to matter.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-03-22</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Markets pricing inflation; not pricing recession</div><span class="tag up">Core divergence</span>
+    <div class="body">Biggest disagreement with sell-side consensus: the Middle East shock is larger than Russia–Ukraine, not smaller — because it strikes the AI infrastructure capital chain, not old-economy supply lines. The "inflation → recession" transition could be non-linear. The consensus view (one rate cut for the full year) rests on the fragile assumption of a "temporary shock."
+    <div class="aside">★ Medium-to-long-term view: sustained high oil → inflation → rate cuts constrained → growth pressure. Transmission chain remains intact; time needed to observe whether it fully materializes.</div></div>
+  </div></div>
+  <div class="event"><div class="date">2026-04-02</div><div class="right"><div class="dot stable"></div>
+    <div class="title">Medium-term bearish framework intact; short-term: short-squeeze rally will fade</div>
+    <span class="tag lt">Medium-term maintained</span><span class="tag up">Short-term bearish</span>
+    <div class="body">The <b>medium-term framework</b> — geopolitical prolongation → oil → inflation → rate path disruption → growth headwinds — is unchanged. Short-term observation: short covering was 4.7× the size of long selling; 100% of momentum came from forced covering. Total leverage above 200%; net leverage ~50%. Market is hedging, not building positions.<br><br>Concentrated short protection creates reflexivity: immune to bad news, overreacting to any small positive — the micro-foundation of violent short squeezes. But each rally consumes buying power; successive peaks trend lower. A more complete flush — whether an emotional capitulation or a genuine geopolitical inflection — is needed before a real entry point forms.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-04-13</div><div class="right" style="border-left:1.5px solid transparent"><div class="dot pivot"></div>
+    <div class="new-entry">
+      <div class="title">Short-term rhythm adjusted: tactically bullish; medium-term risk path shifts to inflation pass-through</div>
+      <span class="tag pivot">Short-term rhythm shift</span><span class="tag lt">Medium-term view unchanged</span>
+      <div class="body"><b>Short-term rhythm adjustment</b> (driven by market structure, not fundamentals): global equity flows turn net positive for the first time in 8 weeks; ETF short interest falls 11.5% in a single week (largest in a decade); CTA net buying of $19bn in US equities (largest since August 2024); market rebounds above all major moving averages. Market immunity to Iran headlines continues to build; dominant narrative shifts to earnings season — <b>short-term direction biased upward</b>.<br><br><b>Medium-term view unchanged</b>: the transmission chain switches from "headline-driven direct impact" to "inflation slowly permeating fundamentals." If full-year average oil stays above $100, or if rate hike discussion re-enters mainstream, medium-term downside pressure will gradually emerge.<br><br>Two tail risks outside the "immunity" framework: nuclear weapons use; simultaneous Hormuz + Bab-el-Mandeb closure.</div>
+    </div>
+  </div></div>
+</div>
+
+<!-- GOLD -->
+<div id="gold" class="panel">
+  <div class="event"><div class="date">2026-03-01</div><div class="right"><div class="dot stable"></div>
+    <div class="title">Tactical momentum, unlikely to break all-time highs</div><span class="tag ok">Initial call</span>
+    <div class="body">Primary geopolitical systemic risk partially resolved. High-leverage positions may overshoot on the downside; forced-selling episodes represent better long-term entry windows.</div>
+  </div></div>
+  <div class="event"><div class="date">2026-03-20</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Contrarian: gold falls as war escalates; dual-path framework established</div><span class="tag up">Framework established</span>
+    <div class="body">Pricing driver shifts from safe-haven demand to Fed policy path. Transmission chain: oil prices → inflation expectations → hawkish Fed → stronger USD → gold headwind. This runs directly counter to the mainstream bullish consensus on gold. Validated the next trading session when gold dropped to $4,100.<br><br>Dual-path framework:<br>· <b>Path A (TACO soft landing)</b>: stabilizes in the $4,200–4,800 range<br>· <b>Path B (liquidity risk)</b>: extreme scenario, $2,800–3,300 floor</div>
+  </div></div>
+  <div class="event">
+    <div class="date">2026-03-23<br>Actual</div>
+    <div class="right"><div class="dot new"></div>
+      <div class="title">Gold drops rapidly to $4,100; subsequently rebounds</div>
+      <span class="tag blue">Actual — validated</span>
+      <div class="body">Directional call validated. Path B extreme scenario did not trigger (no liquidity contagion). Subsequent positioning rebalance drove the rebound; gold holds mostly in the $4,200–4,800 range.</div>
+    </div>
+  </div>
+  <div class="event"><div class="date">2026-04-13</div><div class="right" style="border-left:1.5px solid transparent"><div class="dot stable"></div>
+    <div class="new-entry">
+      <div class="title">Path A confirmed: TACO soft-landing scenario; view unchanged</div><span class="tag neu">Path A maintained</span>
+      <div class="body">Markets have become desensitized to Iran headlines — as long as the US signals negotiating intent and has not fully exited the conflict, markets tend to price in "oil supply disruption will eventually resolve." Against this backdrop, <b>gold is tracking Path A ($4,200–4,800, TACO soft landing)</b>. Path B trigger conditions (liquidity crunch, systemic risk-asset collapse) have not materialized.<br><br>The dual-path framework itself is unchanged; Path A is the operative scenario for now. If ceasefire talks produce a genuine breakthrough or collapse entirely into extreme escalation, the path selection will be reassessed.</div>
+    </div>
+  </div></div>
+</div>
+
+<!-- FRAMEWORK -->
+<div id="framework" class="panel">
+  <div class="event"><div class="date">3/1</div><div class="right"><div class="dot stable"></div>
+    <div class="title">Framework 1: End-state analysis — blockade is theater</div><span class="tag ok">Initial framework</span>
+    <div class="body">Decapitation → Iranian civil chaos → short blockade → decisive US strategic victory. Pure end-state perspective; intermediate process skipped. Core assumption: the blockade is political and can be ended by a political decision.</div>
+  </div></div>
+  <div class="event"><div class="date">3/3</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Framework 2: Insurance market is the true blockade gauge</div><span class="tag up">Key addition</span>
+    <div class="body">Blockade resolution is not a political decision — it is the output of an independent insurance market risk reassessment cycle. Political statements ≠ blockade easing.</div>
+  </div></div>
+  <div class="event"><div class="date">3/7</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Framework 3: Three-way prisoner's dilemma</div><span class="tag up">Structural upgrade</span>
+    <div class="body">Not a US–Iran bilateral standoff — Israel is engineering a three-way prisoner's dilemma. Both the US and Iran have incentives to stop, but Israel's strategic interests keep them locked in.</div>
+  </div></div>
+  <div class="event"><div class="date">3/12</div><div class="right"><div class="dot stable"></div>
+    <div class="title">Framework 4: Markets pricing the wrong variable</div><span class="tag neu">Distilled</span>
+    <div class="body">Pullback ≠ blockade easing. Price declines reflect headline management and expectation games, not fundamental improvement. Bridging the gap requires two conditions simultaneously: Trump substantively pressuring Israel + providing Iran credible security guarantees — both face major obstacles.</div>
+  </div></div>
+  <div class="event"><div class="date">3/22</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Framework 5: Middle East shock > Russia–Ukraine (different dimension)</div><span class="tag up">Macro upgrade</span>
+    <div class="body">Trade share measures old-economy transmission — the wrong lens here. Gulf SWFs and compute infrastructure are the actual exposure: capital supply and build costs for the next AI capex cycle are both at risk. And if high oil tips into demand destruction, the market impact dwarfs sustained high prices — that is the real tail risk.</div>
+  </div></div>
+  <div class="event"><div class="date">3/22</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Framework 6: Sustained strikes paradoxically strengthen Iranian cohesion</div><span class="tag up">Strategic reflection</span>
+    <div class="body">Had strikes stopped after the decapitation, the power vacuum, economic collapse, and ethnic centrifugal forces would have fermented naturally. Continued strikes instead gave Iran a common external enemy, temporarily binding factions that would otherwise fracture — filling the vacuum with a monolithic IRGC.</div>
+  </div></div>
+  <div class="event"><div class="date">4/4–4/6</div><div class="right"><div class="dot upgrade"></div>
+    <div class="title">Framework 7: Hostage crisis, nuclear deterrence paradox, and a diplomatic silver lining</div><span class="tag up">Multi-dimensional addition</span>
+    <div class="body">Hostage crisis resolved. Nuclear deterrence paradox: the decapitation strike is Iran's strongest argument for accelerating its nuclear program. <b>New addition</b>: low probability this diplomacy produces a ceasefire — and if it does, likely a tactical pause only. Any ceasefire signal is a short-term equity positive, though unsustainable. Positioning rebalanced; TACO debunked 3+ times — market immunity accumulating, setting up a later rhythm adjustment.</div>
+  </div></div>
+  <div class="event"><div class="date">4/13</div><div class="right" style="border-left:1.5px solid transparent"><div class="dot pivot"></div>
+    <div class="new-entry">
+      <div class="title">Framework 8: Explicit separation of short-term rhythm from medium-term transmission path</div><span class="tag pivot">Dual-layer framework</span>
+      <div class="body">The most important methodological evolution in the entire series: <b>short-term market rhythm and medium-term fundamental transmission are explicitly decoupled</b>.<br><br>· <b>Short-term layer</b> (weeks): driven by positioning structure, market immunity to headlines, and fund flows — adjusted to tactically bullish based on short-covering data as of 4/13.<br>· <b>Medium-term layer</b> (months): driven by the oil → inflation → Fed path → growth expectations chain. Direction unchanged; mechanism shifts from "headline-driven direct impact" to "inflation slowly permeating fundamentals."<br><br>The two layers can diverge in the short run without contradiction. This dual-layer structure applies equally to the oil and gold frameworks.</div>
+    </div>
+  </div></div>
+</div>
+
+</div>
+<script>
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
